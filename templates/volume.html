@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="volume-heading">
+{% if page.extra.cover %}<img class="cover" src="{{ page.extra.cover }}" alt="Cover of {{ page.title }}">{% endif %}
+<h1>{{ page.title }}</h1>
+{% if page.extra.release_date %}<p>Release date <time datetime="{{ page.extra.release_date }}">{{ page.extra.release_date }}</time></p>{% endif %}
+</section>
+{% set collection = get_section(path="tracks/_index.md") %}
+{% set selected = [] %}
+{% for track in collection.pages %}{% if track.extra.volume == page.slug %}{% set_global selected = [...selected, track] %}{% endif %}{% endfor %}
+{{ <track_listing tracks={selected} /> }}
+{% endblock %}

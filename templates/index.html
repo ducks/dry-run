@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block introduction %}
+<div class="sleeve">
+  <p class="edition">Written material / ongoing collection</p>
+  <h1>{{ config.extra.wordmark }}</h1>
+  <p class="tagline">{{ config.description }}</p>
+</div>
+{% endblock %}
+{% block content %}
+<div class="listing-heading"><h2>The material</h2><a href="/tracks/">Track listing</a></div>
+{% set collection = get_section(path="tracks/_index.md") %}
+{% if collection.pages | length > 0 %}
+  {{ <track_card track={collection.pages[0]} individual={false} /> }}
+{% else %}<p>No tracks released yet.</p>{% endif %}
+{% endblock %}

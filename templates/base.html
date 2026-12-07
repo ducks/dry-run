@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set title = page?.title | default(value=config.title) %}
+  {% set description = page?.description | default(value=config.description) %}
+  <title>{{ title }}{% if page is defined %} · {{ config.title }}{% endif %}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ current_url | default(value=config.base_url) }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:type" content="{% if page?.date %}article{% else %}website{% endif %}">
+  {% if page?.date %}<meta property="article:published_time" content="{{ page.date }}T00:00:00Z">{% endif %}
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="/rss.xml">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ get_url(path='assets/style.css', cachebust=true) }}">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#material">Skip to the material</a>
+<div class="page">
+  <header class="masthead">
+    <a class="imprint" href="/">{{ config.title }}</a>
+    <button class="theme" type="button" data-theme-toggle hidden>Light mode</button>
+  </header>
+  {% block introduction %}<div class="back"><a href="/tracks/">The collection</a></div>{% endblock %}
+  <main id="material" tabindex="-1">{% block content %}{% endblock %}</main>
+  <footer><a href="{{ config.extra.parent_url }}">{{ config.extra.footer }}</a><a href="/rss.xml">RSS</a></footer>
+</div>
+</body>
+</html>

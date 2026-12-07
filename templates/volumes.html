@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}<h1>Volumes</h1>
+{% for volume in section.pages %}<p><a href="{{ volume.permalink }}">{{ volume.title }}</a></p>{% endfor %}
+{% if section.pages | length == 0 %}<p>No volumes released yet.</p>{% endif %}
+{% endblock %}

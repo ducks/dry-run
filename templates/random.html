@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Try another</h1>
+<p>Choose a track if you aren't redirected.</p>
+{% set collection = get_section(path="tracks/_index.md") %}
+<ul data-random>
+{% for track in collection.pages %}
+  <li><a data-track="{{ track.slug }}" href="{{ track.permalink }}">{{ track.slug }} · {{ track.title | default(value="Untitled") }}</a></li>
+{% endfor %}
+</ul>
+{% if collection.pages | length == 0 %}<p>No tracks released yet.</p>{% endif %}
+{% endblock %}

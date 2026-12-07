@@ -1,0 +1,7 @@
+/public
+/result
+/artifacts
+/target
+.env
+__pycache__/
+*.pyc

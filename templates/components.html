@@ -1,0 +1,51 @@
+{% component track_card(track, individual) %}
+<ol class="tracks">
+  <li value="{{ track.slug }}" class="track">
+    <article aria-labelledby="title-{{ track.slug }}">
+      <div class="track-heading">
+        <a class="number" href="{{ track.permalink }}" aria-label="Track {{ track.slug }} permalink">{{ track.slug }}</a>
+        {% if individual %}<h1 id="title-{{ track.slug }}">{% else %}<h3 id="title-{{ track.slug }}">{% endif %}
+          {% if track.title %}{{ track.title }}{% else %}<span class="sr-only">Track {{ track.slug }}</span>{% endif %}
+        {% if individual %}</h1>{% else %}</h3>{% endif %}
+        <time datetime="{{ track.date }}">{{ track.date | date(format="%Y-%m-%d") }}</time>
+      </div>
+      <div class="material">{{ track.content | safe }}</div>
+      {% if track.extra.volume %}<p class="volume-link"><a href="/volumes/{{ track.extra.volume }}/">Volume {{ track.extra.volume }}</a></p>{% endif %}
+    </article>
+  </li>
+</ol>
+<div class="actions">
+  <a href="/random/?except={{ track.slug }}">Try another</a>
+  <button type="button" data-copy="{{ track.permalink }}" hidden>Copy link</button>
+  <span class="copy-status" role="status" aria-live="polite"></span>
+</div>
+{% set collection = get_section(path="tracks/_index.md") %}
+<nav class="track-navigation" aria-label="Tracks">
+  {% for candidate in collection.pages %}
+    {% if candidate.slug == track.slug %}
+      {% if loop.index0 > 0 %}
+        {% set previous = collection.pages[loop.index0 - 1] %}
+        <a href="{{ previous.permalink }}">Previous · {{ previous.slug }}</a>
+      {% else %}<span></span>{% endif %}
+      {% if not loop.last %}
+        {% set next = collection.pages[loop.index] %}
+        <a href="{{ next.permalink }}">Next · {{ next.slug }}</a>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</nav>
+{% endcomponent track_card %}
+
+{% component track_listing(tracks) %}
+<ol class="tracks">
+  {% for track in tracks %}
+  <li value="{{ track.slug }}" class="track">
+    <div class="track-heading">
+      <a class="number" href="{{ track.permalink }}">{{ track.slug }}</a>
+      <h3><a href="{{ track.permalink }}">{{ track.title | default(value="Untitled") }}</a></h3>
+      <time datetime="{{ track.date }}">{{ track.date | date(format="%Y-%m-%d") }}</time>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% endcomponent track_listing %}

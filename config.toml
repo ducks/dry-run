@@ -1,0 +1,16 @@
+base_url = "https://dryrun.getmoist.dev"
+title = "Dry Run"
+description = "Jokes, technically."
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["rss.xml"]
+skip_content_templating = ["tracks/**"]
+
+[markdown]
+smart_punctuation = false
+
+[extra]
+wordmark = "dry run."
+parent_url = "https://getmoist.dev"
+footer = "A Moist production."

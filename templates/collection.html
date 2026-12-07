@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block introduction %}<div class="back"><a href="/">Dry Run</a></div>{% endblock %}
+{% block content %}
+<h1>The collection</h1>
+{{ <track_listing tracks={section.pages} /> }}
+{% set volumes = get_section(path="volumes/_index.md") %}
+{% if volumes.pages | length > 0 %}
+<nav class="volumes" aria-label="Volumes"><h2>Volumes</h2>
+{% for volume in volumes.pages %}<a href="{{ volume.permalink }}">{{ volume.title }}</a>{% endfor %}
+</nav>
+{% endif %}
+{% endblock %}
