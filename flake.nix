@@ -12,6 +12,7 @@
           version = "0.1.0";
           src = pkgs.lib.cleanSource ./.;
           nativeBuildInputs = [ pkgs.zola pkgs.python3 pkgs.gnumake ];
+          SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
           buildPhase = "make build";
           doCheck = true;
           checkPhase = "make test && python3 scripts/check-site.py";
