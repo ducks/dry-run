@@ -24,6 +24,10 @@ jobs:
           tar -xzf /tmp/zola.tar.gz -C /tmp zola
           sudo mv /tmp/zola /usr/local/bin/zola
       - run: make check
+      - uses: ducks/generalpurpose.design/analytics@4c8620a5da77fcbe4e630ec762e6284721598c8b
+        with:
+          directory: public
+          hostname: dryrun.getmoist.dev
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

@@ -10,8 +10,8 @@ are the author's supplied material, unchanged.
 
 Zola 0.23.6 builds Markdown into static HTML. Native Zola templates handle track
 ordering, navigation, optional volumes, RSS and Open Graph metadata. No running
-application, database, frontend build system, external fonts, CDN or analytics.
-The only browser JavaScript handles theme preference, copying permalinks, and
+application, database, frontend build system, external fonts or CDN. Production Pages adds GPD analytics for stats.getmoist.dev.
+The local browser JavaScript handles theme preference, copying permalinks, and
 random selection. Reading and previous/next navigation work without JavaScript;
 “Try another” falls back to a numbered list when scripts are unavailable.
 
